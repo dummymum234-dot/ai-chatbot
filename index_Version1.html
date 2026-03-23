@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Screen</title>
+    <style>
+        /* Styles for the login screen */
+        body { font-family: Arial, sans-serif; }
+        .warning { color: red; }
+    </style>
+</head>
+<body>
+    <h2>Login</h2>
+    <div class="warning" id="warningBox"></div>
+    <form id="loginForm">
+        <label for="username">Username:</label>
+        <input type="text" id="username" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <script>
+        // Existing demo credentials
+        const credentials = [
+            { username: 'UGCSE22B001', password: 'demo123' },
+            { username: 'FAC001', password: 'demo123' },
+            // New credentials
+            { username: 'cse24081', password: 'trpcse81' },
+            { username: 'cse24105', password: 'trpcs105' },
+            { username: 'newUser', password: 'newPassword' }
+        ];
+
+        document.getElementById('loginForm').onsubmit = function(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const isValid = credentials.some(cred => cred.username === username && cred.password === password);
+            const warningBox = document.getElementById('warningBox');
+            if (isValid) {
+                warningBox.textContent = 'Login successful!';
+                warningBox.classList.remove('warning');
+                
+            } else {
+                warningBox.textContent = 'Invalid credentials. Available demo credentials: UGCSE22B001/demo123, FAC001/demo123, cse24081/trpcse81, cse24105/trpcs105, newUser/newPassword.';
+                warningBox.classList.add('warning');
+            }
+        };
+    </script>
+</body>
+</html>
