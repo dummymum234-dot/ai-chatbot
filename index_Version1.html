@@ -1,52 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Screen</title>
-    <style>
-        /* Styles for the login screen */
-        body { font-family: Arial, sans-serif; }
-        .warning { color: red; }
-    </style>
-</head>
-<body>
-    <h2>Login</h2>
-    <div class="warning" id="warningBox"></div>
-    <form id="loginForm">
-        <label for="username">Username:</label>
-        <input type="text" id="username" required>
-        <label for="password">Password:</label>
-        <input type="password" id="password" required>
-        <button type="submit">Login</button>
-    </form>
+const facultyData = [{ name: "Mrs. G. Saraswathi", role: "CS3452 - Theory of Computation", email: "saraswathi.g@trp.srmtrichy.edu.in", phone: "+91-9865425501", floor: 5 }, { name: "Ms. B S Manisha", role: "CS3491 - AI and Machine Learning", email: "manisha.bs@trp.srmtrichy.edu.in", phone: "+91-7338956247", floor: 5 }, { name: "Mr. R. Ravi", role: "CS3492/CS3481 - Database Systems", email: "ravi.r@trp.srmtrichy.edu.in", phone: "+91-8610186780", floor: 5 }, { name: "Mr. S. Rajesh", role: "CS3401 - Algorithms", email: "rajesh.s@trp.srmtrichy.edu.in", phone: "+91-8072597238", floor: 5 }, { name: "Mrs. S. Devapriya", role: "CS3451/CS3461 - Operating Systems", email: "devapriya.s@trp.srmtrichy.edu.in", phone: "+91-9095173796", floor: 5 }, { name: "Dr. P. Selvaganapathi", role: "GE3451 - Environmental Sciences", email: "selvaganapathi.p@trp.srmtrichy.edu.in", phone: "+91-8667004104", floor: 2 }, { name: "Ms. P. Komala", role: "SBT - Soft Skills", email: "komala.p@trp.srmtrichy.edu.in", phone: "+91-6383546549", floor: 3 }];
 
-    <script>
-        // Existing demo credentials
-        const credentials = [
-            { username: 'UGCSE22B001', password: 'demo123' },
-            { username: 'FAC001', password: 'demo123' },
-            // New credentials
-            { username: 'cse24081', password: 'trpcse81' },
-            { username: 'cse24105', password: 'trpcs105' },
-            { username: 'newUser', password: 'newPassword' }
-        ];
-
-        document.getElementById('loginForm').onsubmit = function(event) {
-            event.preventDefault();
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            const isValid = credentials.some(cred => cred.username === username && cred.password === password);
-            const warningBox = document.getElementById('warningBox');
-            if (isValid) {
-                warningBox.textContent = 'Login successful!';
-                warningBox.classList.remove('warning');
-                
-            } else {
-                warningBox.textContent = 'Invalid credentials. Available demo credentials: UGCSE22B001/demo123, FAC001/demo123, cse24081/trpcse81, cse24105/trpcs105, newUser/newPassword.';
-                warningBox.classList.add('warning');
-            }
-        };
-    </script>
-</body>
-</html>
+const classTimetable = {
+  Monday: ["9:00-9:50 CS3451", "9:50-10:40 CS3461/CS3481", "10:55-11:45 CS3461/CS3481(CC1 L1/CC1 L2)", "11:45-12:35 Break", "1:30-2:15 LST(T)", "2:15-3:00 LIB", "3:15-4:00 CS3452", "4:15-5:00 CS3491"],
+  Tuesday: ["9:00-9:50 CS3491", "9:50-10:40 CS3461/CS3481", "10:55-11:45 CS3401", "11:45-12:35 Break", "1:30-2:15 CS3491/CS3401(CC1 L1/CC1 L2)", "2:15-3:00 CS3451", "3:15-4:00 CS3452", "4:15-5:00 GE3451"],
+  Wednesday: ["9:00-9:50 VAC", "9:50-10:40 GE3451", "10:55-11:45 CS3451", "11:45-12:35 Break", "1:30-2:15 CS3451", "2:15-3:00 CS3461/CS3481", "3:15-4:00 CS3452", "4:15-5:00 VAC"],
+  Thursday: ["9:00-9:50 CS3452", "9:50-10:40 empty", "10:55-11:45 LST", "11:45-12:35 Break", "1:30-2:15 CS3491/CS3401(CC1 L1/CC1 L2)", "2:15-3:00 empty", "3:15-4:00 CS3461/CS3481", "4:15-5:00 MENTOR 1"],
+  Friday: ["9:00-9:50 CS3452", "9:50-10:40 CS3492", "10:55-11:45 CS3461/CS3481(CC1 L1/CC1 L2)", "11:45-12:35 Break", "1:30-2:15 CS3452", "2:15-3:00 SBT", "3:15-4:00 CS3401", "4:15-5:00 MENTOR 1"]
+};
